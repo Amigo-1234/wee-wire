@@ -1,0 +1,23 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify build for the Weewire prototype (static Astro site).
+# The prototype must stay out of search engines: pages also carry a robots
+# noindex meta tag and robots.txt disallows crawling (see README).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  environment = { NODE_VERSION = "24" }
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -19,3 +19,6 @@ npm-debug.log*
 !.vscode/extensions.json
 .idea/
 .DS_Store
+
+# Netlify local state
+.netlify/
