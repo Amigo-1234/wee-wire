@@ -1,4 +1,5 @@
 ---
+import { url } from '@/lib/paths';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
@@ -92,7 +93,7 @@ const deposit = terms.find((t) => t.term === 'Deposit');
         {
           core.map((service, i) => (
             <li class="svc-row" data-reveal style={`--reveal-delay:${i * 60}ms`}>
-              <a class="svc-row__link" href={`/services#${service.id}`}>
+              <a class="svc-row__link" href={url(`/services#${service.id}`)}>
                 <span class="svc-row__num label">{String(i + 1).padStart(2, '0')}</span>
                 <span class="svc-row__main">
                   <span class="svc-row__title">{service.data.title}</span>
@@ -117,7 +118,7 @@ const deposit = terms.find((t) => t.term === 'Deposit');
             <ul class="also__list">
               {additional.map((service) => (
                 <li>
-                  <a href={`/services#${service.id}`}>{service.data.title}</a>
+                  <a href={url(`/services#${service.id}`)}>{service.data.title}</a>
                   {service.data.qualifier && <span class="also__qualifier">{service.data.qualifier}</span>}
                 </li>
               ))}
@@ -143,7 +144,7 @@ const deposit = terms.find((t) => t.term === 'Deposit');
                 <li>{item}</li>
               ))}
             </ul>
-            <Button href={`/services#${dataCenter.id}`} variant="secondary" arrow>
+            <Button href={url(`/services#${dataCenter.id}`)} variant="secondary" arrow>
               Data center services
             </Button>
           </div>

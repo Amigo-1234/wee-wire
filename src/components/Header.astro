@@ -4,7 +4,7 @@ import { business } from '@/config/business';
 import Logo from './Logo.astro';
 import Button from './Button.astro';
 import Fact from './Fact.astro';
-import { publicPath } from '@/lib/paths';
+import { publicPath, url } from '@/lib/paths';
 
 const current = publicPath(Astro.url.pathname);
 const isCurrent = (href: string) => current === href;
@@ -12,7 +12,7 @@ const isCurrent = (href: string) => current === href;
 
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a href="/" class="site-header__brand" aria-label={`${business.displayName.value ?? 'Weewire'} — home`}>
+    <a href={url('/')} class="site-header__brand" aria-label={`${business.displayName.value ?? 'Weewire'} — home`}>
       <Logo height={68} eager />
     </a>
 
@@ -21,7 +21,7 @@ const isCurrent = (href: string) => current === href;
         {
           primaryNav.map((item) => (
             <li>
-              <a href={item.href} class="site-nav__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              <a href={url(item.href)} class="site-nav__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>
@@ -43,12 +43,12 @@ const isCurrent = (href: string) => current === href;
     <nav class="container" aria-label="Mobile">
       <ul class="mobile-nav__list">
         <li>
-          <a href="/" class="mobile-nav__link" aria-current={isCurrent('/') ? 'page' : undefined}>Home</a>
+          <a href={url('/')} class="mobile-nav__link" aria-current={isCurrent('/') ? 'page' : undefined}>Home</a>
         </li>
         {
           primaryNav.map((item) => (
             <li>
-              <a href={item.href} class="mobile-nav__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              <a href={url(item.href)} class="mobile-nav__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>

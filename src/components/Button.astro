@@ -1,4 +1,5 @@
 ---
+import { url } from '@/lib/paths';
 import type { HTMLAttributes } from 'astro/types';
 
 type Variant = 'primary' | 'secondary' | 'quiet';
@@ -12,11 +13,12 @@ type Props = {
 
 const { href, variant = 'primary', arrow = false, class: className, ...rest } = Astro.props;
 const classes = ['btn', `btn--${variant}`, className];
+const target = href ? url(href) : undefined;
 ---
 
 {
   href ? (
-    <a href={href} class:list={classes}>
+    <a href={target} class:list={classes}>
       <slot />
       {arrow && <span class="btn__arrow" aria-hidden="true">→</span>}
     </a>

@@ -7,7 +7,7 @@ import '@/styles/global.css';
 import { business } from '@/config/business';
 import { site } from '@/config/site';
 import { localBusinessSchema } from '@/lib/structuredData';
-import { publicPath } from '@/lib/paths';
+import { publicPath, url } from '@/lib/paths';
 import PrototypeBanner from '@/components/PrototypeBanner.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -31,7 +31,10 @@ const siteUrl = Astro.site ?? new URL(Astro.url.origin);
 const path = publicPath(Astro.url.pathname);
 const canonical = new URL(path, siteUrl).href;
 const robots = site.allowIndexing && !noindex ? 'index, follow' : 'noindex, nofollow';
-const ogImageUrl = new URL(ogImage, siteUrl).href;
+// Share images must load where this build is hosted (e.g. a preview host),
+// so they resolve against PUBLIC_ASSET_ORIGIN when it is set.
+const assetOrigin = import.meta.env.PUBLIC_ASSET_ORIGIN || siteUrl;
+const ogImageUrl = new URL(url(ogImage), assetOrigin).href;
 const jsonLd = localBusinessSchema(siteUrl);
 ---
 
@@ -45,8 +48,8 @@ const jsonLd = localBusinessSchema(siteUrl);
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#f6f6f3" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand} />

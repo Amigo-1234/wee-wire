@@ -1,4 +1,5 @@
 ---
+import { url } from '@/lib/paths';
 import { business } from '@/config/business';
 import { footerNav, site } from '@/config/site';
 import Logo from './Logo.astro';
@@ -24,7 +25,7 @@ const legalName = business.legalName.value ?? business.displayName.value ?? 'Wee
       <nav class="site-footer__col" aria-label="Footer">
         <p class="label">Site</p>
         <ul>
-          {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {footerNav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
         </ul>
       </nav>
 
