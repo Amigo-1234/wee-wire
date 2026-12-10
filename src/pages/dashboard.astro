@@ -1,0 +1,1164 @@
+---
+/**
+ * Demo sales & assistant dashboard. Fictional sample data plus any requests
+ * made with the chat assistant in this browser. Not linked from the main
+ * navigation; reached from the chat menu, the footer prototype note, or
+ * directly. Excluded from the sitemap.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Logo from '@/components/Logo.astro';
+import { url } from '@/lib/paths';
+---
+
+<BaseLayout title="Sales dashboard (demo)" description="Prototype dashboard showing how Weewire could manage leads captured by the website assistant. Fictional data." chrome={false} assistant={false} noindex>
+  <div class="wwd" data-dashboard>
+    <header class="wwd-bar-top">
+      <a href={url('/')} class="wwd-brand" aria-label="Weewire website home"><Logo variant="plate" height={44} eager class="wwd-logo" /></a>
+      <div class="wwd-bar-top__title">
+        <p class="wwd-eyebrow">Assistant & sales</p>
+        <h1>Lead dashboard <span class="wwd-pill">Demo</span></h1>
+      </div>
+      <nav class="wwd-bar-top__nav" aria-label="Dashboard">
+        <a href={url('/?chat=open')} class="wwd-btn wwd-btn--primary">Open chat demo</a>
+        <a href={url('/')} class="wwd-btn wwd-btn--ghost">Back to website</a>
+      </nav>
+    </header>
+
+    <div class="wwd-wrap">
+      <aside class="wwd-notice" aria-label="About this data">
+        <p>
+          <strong>Fictional demonstration data</strong>, plus any requests you submit through the chat assistant in this browser. Nothing here is connected to
+          Zoho CRM or any other system, and nothing leaves your device.
+        </p>
+        <button type="button" class="wwd-link" data-clear>Clear my demo requests</button>
+      </aside>
+
+      <div class="wwd-toolbar">
+        <h2 class="wwd-h2">Overview</h2>
+        <div class="wwd-seg" role="group" aria-label="Reporting period">
+          <button type="button" data-range="7" aria-pressed="false">7 days</button>
+          <button type="button" data-range="30" aria-pressed="true">30 days</button>
+        </div>
+      </div>
+
+      <section class="wwd-kpis" data-kpis aria-label="Key metrics"></section>
+
+      <div class="wwd-grid wwd-grid--2-1">
+        <section class="wwd-card" aria-labelledby="wwd-trend-title">
+          <div class="wwd-card__head">
+            <h3 id="wwd-trend-title">Conversations &amp; leads</h3>
+            <ul class="wwd-legend" aria-hidden="true">
+              <li><span class="wwd-key wwd-key--conv"></span>Conversations</li>
+              <li><span class="wwd-key wwd-key--leads"></span>Leads</li>
+            </ul>
+          </div>
+          <div data-trend></div>
+          <details class="wwd-table-toggle">
+            <summary>Show data table</summary>
+            <div class="wwd-datatable" data-trend-table></div>
+          </details>
+        </section>
+        <section class="wwd-card" aria-labelledby="wwd-funnel-title">
+          <div class="wwd-card__head"><h3 id="wwd-funnel-title">Conversion funnel</h3></div>
+          <ol class="wwd-funnel" data-funnel></ol>
+        </section>
+      </div>
+
+      <div class="wwd-grid wwd-grid--1-1">
+        <section class="wwd-card" aria-labelledby="wwd-services-title">
+          <div class="wwd-card__head"><h3 id="wwd-services-title">Most requested services</h3></div>
+          <ul class="wwd-bars" data-services></ul>
+        </section>
+        <section class="wwd-card" aria-labelledby="wwd-pipeline-title">
+          <div class="wwd-card__head"><h3 id="wwd-pipeline-title">Pipeline by status</h3></div>
+          <div class="wwd-pipeline" data-pipeline></div>
+          <p class="wwd-footnote">Values are indicative figures attached to the fictional leads.</p>
+        </section>
+      </div>
+
+      <section class="wwd-card" aria-labelledby="wwd-leads-title">
+        <div class="wwd-card__head wwd-card__head--wrap">
+          <div>
+            <h3 id="wwd-leads-title">Leads</h3>
+            <p class="wwd-muted" data-lead-count></p>
+          </div>
+          <div class="wwd-filters">
+            <label class="wwd-field">
+              <span class="wwd-vh">Search leads</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+              <input type="search" placeholder="Search name, business, service…" data-search />
+            </label>
+            <label class="wwd-field wwd-field--select">
+              <span class="wwd-vh">Filter by status</span>
+              <select data-filter-status>
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="qualified">Qualified</option>
+                <option value="quote_sent">Quote sent</option>
+                <option value="won">Won</option>
+                <option value="lost">Lost</option>
+              </select>
+            </label>
+            <button type="button" class="wwd-btn wwd-btn--ghost" data-export>Export CSV</button>
+          </div>
+        </div>
+        <div class="wwd-table-scroll">
+          <table class="wwd-table">
+            <thead>
+              <tr><th scope="col">Lead</th><th scope="col">Service</th><th scope="col">Score</th><th scope="col">Status</th><th scope="col">Received</th></tr>
+            </thead>
+            <tbody data-leads></tbody>
+          </table>
+        </div>
+        <button type="button" class="wwd-btn wwd-btn--ghost wwd-more" data-more hidden>Show more</button>
+      </section>
+
+      <div class="wwd-grid wwd-grid--2-1">
+        <section class="wwd-card" aria-labelledby="wwd-conv-title">
+          <div class="wwd-card__head"><h3 id="wwd-conv-title">Recent conversations</h3></div>
+          <ul class="wwd-conv" data-conversations></ul>
+        </section>
+        <section class="wwd-card" aria-labelledby="wwd-int-title">
+          <div class="wwd-card__head"><h3 id="wwd-int-title">Integrations</h3></div>
+          <p class="wwd-muted wwd-int-intro">Each connects through a defined adapter in the code, so it can be switched on without redesigning the assistant.</p>
+          <ul class="wwd-int" data-integrations></ul>
+        </section>
+      </div>
+    </div>
+
+    <dialog class="wwd-drawer" data-drawer aria-labelledby="wwd-drawer-title">
+      <div data-drawer-body></div>
+    </dialog>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountDashboard } from '@/assistant/dashboard';
+  const root = document.querySelector<HTMLElement>('[data-dashboard]');
+  if (root) mountDashboard(root);
+</script>
+
+<style is:global>
+  .wwd {
+    --wwd-card: var(--paper-raised);
+    --wwd-radius: 12px;
+    min-height: 100vh;
+    background:
+      radial-gradient(60rem 30rem at 100% -10%, rgba(0, 255, 255, 0.06), transparent 60%),
+      radial-gradient(50rem 30rem at -10% -10%, rgba(255, 153, 85, 0.07), transparent 60%),
+      var(--paper);
+    padding-bottom: 4rem;
+  }
+
+  .wwd-vh {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .wwd-muted {
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+  }
+
+  .wwd-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--night-muted);
+  }
+
+  /* Top bar */
+  .wwd-bar-top {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding: 1rem max(1rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    background: var(--night);
+    color: var(--night-text);
+  }
+
+  .wwd-bar-top::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--split-rule);
+  }
+
+  .wwd-brand {
+    --logo-h: 2.75rem;
+    line-height: 0;
+  }
+
+  .wwd-bar-top__title {
+    flex: 1;
+    min-width: 12rem;
+  }
+
+  .wwd-bar-top__title h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.15rem;
+    font-size: 1.375rem;
+  }
+
+  .wwd-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 1.35rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: rgba(243, 199, 104, 0.15);
+    color: #f3c768;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .wwd-bar-top__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wwd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--paper-sunk);
+    color: var(--ink);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .wwd-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .wwd-btn--primary {
+    background: var(--brand-orange);
+    color: var(--ink);
+  }
+
+  .wwd-btn--primary:hover {
+    background: var(--action-bg-hover);
+  }
+
+  .wwd-btn--ghost {
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  .wwd-bar-top .wwd-btn--ghost {
+    color: var(--night-text);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .wwd-bar-top .wwd-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .wwd-bar-top :focus-visible {
+    outline-color: var(--focus-on-night);
+  }
+
+  .wwd-wrap {
+    width: min(100% - 2rem, 80rem);
+    margin: 1.5rem auto 0;
+    display: grid;
+    /* minmax(0, …) keeps wide content (the lead table) inside its scroller */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .wwd-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--wwd-radius);
+    border: 1px dashed #d6b468;
+    background: #fff8e6;
+    color: #4d3a10;
+    font-size: 0.875rem;
+  }
+
+  .wwd-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cyan-ink);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .wwd-notice .wwd-link {
+    color: #6a4800;
+  }
+
+  .wwd-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .wwd-h2 {
+    font-size: 1.375rem;
+  }
+
+  .wwd-seg {
+    display: inline-flex;
+    padding: 0.2rem;
+    border-radius: 10px;
+    background: var(--paper-sunk);
+  }
+
+  .wwd-seg button {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.9rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .wwd-seg button[aria-pressed='true'] {
+    background: var(--paper-raised);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(11, 15, 19, 0.12);
+  }
+
+  /* KPIs */
+  .wwd-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.85rem;
+  }
+
+  .wwd-kpi {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 1rem 0.6rem;
+    border-radius: var(--wwd-radius);
+    background: var(--wwd-card);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 2px rgba(11, 15, 19, 0.04);
+    transition:
+      transform 200ms var(--ease-out),
+      box-shadow 200ms ease;
+  }
+
+  .wwd-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -16px rgba(11, 15, 19, 0.35);
+  }
+
+  .wwd-kpi__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .wwd-kpi__value {
+    margin-top: 0.3rem;
+    font-size: 2rem;
+    font-weight: 680;
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wwd-kpi__delta {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .wwd-kpi__delta.is-up {
+    color: #2f7a52;
+  }
+
+  .wwd-kpi__delta.is-down {
+    color: #a61b1b;
+  }
+
+  .wwd-kpi__delta .wwd-muted {
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .wwd-spark {
+    width: 100%;
+    height: 2rem;
+    margin-top: 0.4rem;
+  }
+
+  /* Cards & grids */
+  .wwd-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .wwd-grid--2-1 {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .wwd-grid--1-1 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .wwd-card {
+    min-width: 0;
+    padding: 1.1rem 1.15rem;
+    border-radius: var(--wwd-radius);
+    background: var(--wwd-card);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 2px rgba(11, 15, 19, 0.04);
+  }
+
+  .wwd-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .wwd-card__head--wrap {
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .wwd-card h3 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .wwd-legend {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .wwd-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .wwd-key {
+    width: 0.85rem;
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  .wwd-key--conv {
+    background: #00707d;
+  }
+
+  .wwd-key--leads {
+    background: #e0781f;
+  }
+
+  .wwd-chart {
+    width: 100%;
+    height: auto;
+  }
+
+  .wwd-grid line,
+  .wwd-chart .wwd-grid {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .wwd-axis {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-muted);
+  }
+
+  .wwd-line-conv {
+    fill: none;
+    stroke: #00707d;
+    stroke-width: 2.25;
+    stroke-linejoin: round;
+  }
+
+  .wwd-line-leads {
+    fill: none;
+    stroke: #e0781f;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .wwd-dot {
+    fill: #fff;
+    stroke: #e0781f;
+    stroke-width: 2;
+  }
+
+  .wwd-table-toggle {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .wwd-table-toggle summary {
+    cursor: pointer;
+    color: var(--cyan-ink);
+    font-weight: 600;
+  }
+
+  .wwd-datatable {
+    max-height: 14rem;
+    overflow: auto;
+    margin-top: 0.5rem;
+  }
+
+  .wwd-datatable table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .wwd-datatable caption {
+    text-align: left;
+    color: var(--ink-muted);
+    padding-bottom: 0.3rem;
+  }
+
+  .wwd-datatable th,
+  .wwd-datatable td {
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+
+  /* Funnel */
+  .wwd-funnel {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .wwd-funnel__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+  }
+
+  .wwd-funnel__bar,
+  .wwd-bar {
+    height: 0.55rem;
+    margin-top: 0.3rem;
+    border-radius: 999px;
+    background: var(--paper-sunk);
+    overflow: hidden;
+  }
+
+  .wwd-funnel__bar span,
+  .wwd-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #00707d, #00a0b0);
+    transition: width 600ms var(--ease-out);
+  }
+
+  .wwd-funnel li:nth-child(n + 3) .wwd-funnel__bar span {
+    background: linear-gradient(90deg, #c2560f, #ff9955);
+  }
+
+  .wwd-funnel .wwd-muted {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+  }
+
+  /* Bars */
+  .wwd-bars {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .wwd-bar__label {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* Pipeline */
+  .wwd-pipeline__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+  }
+
+  .wwd-pipeline__total strong {
+    font-size: 1.5rem;
+    font-stretch: 88%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wwd-pipeline ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .wwd-pipeline li {
+    display: grid;
+    grid-template-columns: 1fr 3rem 6rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wwd-pipeline li > :not(:first-child) {
+    text-align: right;
+  }
+
+  .wwd-footnote {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  /* Status chips & selects */
+  .wwd-status,
+  .wwd-select {
+    --c: #5a636d;
+    --bg: #eef0f1;
+  }
+
+  .wwd-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+
+  .wwd-status::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--c);
+  }
+
+  .wwd-status--new,
+  .wwd-select--new {
+    --c: #00707d;
+    --bg: #e6f6f8;
+  }
+
+  .wwd-status--contacted,
+  .wwd-select--contacted {
+    --c: #5a4fcf;
+    --bg: #eeedfb;
+  }
+
+  .wwd-status--qualified,
+  .wwd-select--qualified {
+    --c: #b04a0c;
+    --bg: #fdf0e6;
+  }
+
+  .wwd-status--quote_sent,
+  .wwd-select--quote_sent {
+    --c: #8a6200;
+    --bg: #fff6dc;
+  }
+
+  .wwd-status--won,
+  .wwd-select--won {
+    --c: #2f7a52;
+    --bg: #e7f5ed;
+  }
+
+  .wwd-status--lost,
+  .wwd-select--lost {
+    --c: #7d1010;
+    --bg: #fbecec;
+  }
+
+  .wwd-select {
+    min-height: 2.1rem;
+    padding: 0.25rem 1.8rem 0.25rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    background-color: var(--bg);
+    color: var(--c);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 0.95rem) 55%,
+      calc(100% - 0.65rem) 55%;
+    background-size: 0.3rem 0.3rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  /* Filters */
+  .wwd-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wwd-field {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 0.7rem;
+    border-radius: 9px;
+    border: 1px solid var(--ink-muted);
+    background: var(--paper-raised);
+    color: var(--ink-muted);
+  }
+
+  .wwd-field:focus-within {
+    border-color: var(--cyan-ink);
+    box-shadow: 0 0 0 3px rgba(0, 112, 125, 0.18);
+  }
+
+  .wwd-field svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+
+  .wwd-field input,
+  .wwd-field select {
+    min-width: 0;
+    width: 14rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.875rem;
+  }
+
+  .wwd-field--select select {
+    width: auto;
+    cursor: pointer;
+  }
+
+  .wwd-card .wwd-btn--ghost {
+    color: var(--ink);
+    border-color: var(--ink-muted);
+  }
+
+  .wwd-card .wwd-btn--ghost:hover {
+    background: var(--paper-sunk);
+  }
+
+  /* Table */
+  .wwd-table-scroll {
+    /* positioned, so visually-hidden labels inside the table stay clipped */
+    position: relative;
+    overflow-x: auto;
+    margin: 0 -1.15rem;
+    padding: 0 1.15rem;
+  }
+
+  .wwd-table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .wwd-table thead th {
+    padding: 0 0.75rem 0.6rem 0;
+    border-bottom: 1px solid var(--ink);
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .wwd-table tbody th,
+  .wwd-table td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+
+  .wwd-table tbody tr {
+    transition: background-color 120ms ease;
+  }
+
+  .wwd-table tbody tr:hover {
+    background: rgba(0, 112, 125, 0.04);
+  }
+
+  .wwd-table .wwd-link {
+    font-size: 0.9375rem;
+    color: var(--ink);
+    text-decoration-color: var(--rule-strong);
+  }
+
+  .wwd-table .wwd-link:hover {
+    text-decoration-color: var(--cyan-ink);
+  }
+
+  .wwd-sub {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+  }
+
+  .wwd-nowrap {
+    white-space: nowrap;
+  }
+
+  .wwd-empty {
+    text-align: center !important;
+    color: var(--ink-muted);
+    padding: 2rem 0 !important;
+  }
+
+  .wwd-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.25rem;
+    margin: 0.3rem 0.3rem 0 0;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    background: var(--paper-sunk);
+    color: var(--ink-soft);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    vertical-align: middle;
+  }
+
+  .wwd-tag--local {
+    background: #e6f6f8;
+    color: #005e69;
+  }
+
+  .wwd-tag--ok {
+    background: #e7f5ed;
+    color: #22603f;
+  }
+
+  .wwd-score {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--paper-raised) 0 58%, transparent 60%),
+      conic-gradient(#00707d calc(var(--s) * 1%), var(--paper-sunk) 0);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wwd-more {
+    margin-top: 0.9rem;
+  }
+
+  /* Conversations */
+  .wwd-conv {
+    list-style: none;
+    padding: 0;
+  }
+
+  .wwd-conv li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wwd-conv__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .wwd-conv__msg {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .wwd-conv__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.6rem;
+    margin-top: 0.2rem;
+  }
+
+  .wwd-conv__meta .wwd-tag {
+    margin: 0;
+  }
+
+  /* Integrations */
+  .wwd-int-intro {
+    margin: -0.4rem 0 0.6rem;
+  }
+
+  .wwd-int {
+    list-style: none;
+    padding: 0;
+  }
+
+  .wwd-int li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+
+  .wwd-int .wwd-tag {
+    margin: 0;
+    flex: none;
+  }
+
+  /* Drawer */
+  .wwd-drawer {
+    width: min(36rem, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: -20px 0 60px -20px rgba(11, 15, 19, 0.45);
+  }
+
+  .wwd-drawer::backdrop {
+    background: rgba(11, 15, 19, 0.45);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wwd-drawer[open] {
+      animation: wwd-slide 280ms var(--ease-out);
+    }
+  }
+
+  @keyframes wwd-slide {
+    from {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+  }
+
+  .wwd-drawer > div {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem 1.25rem 2.5rem;
+  }
+
+  .wwd-drawer__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wwd-drawer__head .wwd-eyebrow {
+    color: var(--ink-muted);
+  }
+
+  .wwd-drawer__head h2 {
+    margin-top: 0.2rem;
+    font-size: 1.5rem;
+  }
+
+  .wwd-drawer h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .wwd-drawer h3 .wwd-tag {
+    margin: 0;
+  }
+
+  .wwd-drawer__grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 34rem) {
+    .wwd-drawer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .wwd-dl > div {
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 0.875rem;
+  }
+
+  .wwd-dl dt {
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+  }
+
+  .wwd-dl dd {
+    overflow-wrap: anywhere;
+  }
+
+  .wwd-dl a {
+    color: var(--cyan-ink);
+  }
+
+  .wwd-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--paper-sunk);
+  }
+
+  .wwd-icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .wwd-map {
+    width: 100%;
+    margin: 0.5rem 0 0.75rem;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+
+  .wwd-map th,
+  .wwd-map td {
+    padding: 0.35rem 0.5rem 0.35rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .wwd-map th {
+    width: 40%;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .wwd-transcript {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .wwd-transcript li {
+    display: grid;
+    gap: 0.15rem;
+    max-width: 88%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    font-size: 0.875rem;
+  }
+
+  .wwd-transcript li.from-user {
+    justify-self: end;
+    background: var(--night);
+    color: var(--night-text);
+    border-color: var(--night);
+  }
+
+  .wwd-transcript li.from-user .wwd-muted {
+    color: var(--night-muted);
+  }
+
+  .wwd-transcript li.from-agent {
+    background: #f0fbfc;
+    border-color: rgba(0, 112, 125, 0.35);
+  }
+
+  @media (max-width: 40rem) {
+    .wwd-field input {
+      width: 100%;
+    }
+
+    .wwd-filters,
+    .wwd-filters .wwd-field:first-child {
+      width: 100%;
+    }
+
+    .wwd-kpi {
+      padding: 0.85rem 0.85rem 0.5rem;
+    }
+
+    .wwd-kpi__value {
+      font-size: 1.6rem;
+    }
+
+    .wwd-kpi__delta .wwd-muted {
+      display: block;
+    }
+  }
+</style>

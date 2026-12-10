@@ -37,6 +37,10 @@ public/             favicon, default share image
 scripts/generate-og.mjs  Regenerates public/og-default.png
 ```
 
+## Website assistant & lead dashboard (prototype)
+
+A floating chat assistant appears on every page, and a demo lead dashboard lives at `/dashboard`. Both run entirely in the browser: scripted answers from the site's own content, demo leads stored only in the visitor's browser, and no external services. Open the chat directly with `?chat=open`. Architecture, content rules and integration seams (Zoho CRM, ULTATEL, AI model, email, scheduling): see [docs/assistant.md](docs/assistant.md). Disable with `PUBLIC_ASSISTANT=false`.
+
 ## Business information and verification
 
 Every business detail lives in `src/config/business.ts` and carries a status:

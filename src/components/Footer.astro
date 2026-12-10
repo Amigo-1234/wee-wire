@@ -58,7 +58,7 @@ const legalName = business.legalName.value ?? business.displayName.value ?? 'Wee
 
     <div class="site-footer__bottom">
       <p>© {year} {legalName} · {brand.tagline}</p>
-      {site.showReviewMarkers && <p>Prototype build · not the production website</p>}
+      {site.showReviewMarkers && <p>Prototype build · not the production website · <a href={url('/dashboard')}>Demo dashboard</a></p>}
     </div>
   </div>
 </footer>
