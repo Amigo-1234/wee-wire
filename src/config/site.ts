@@ -11,6 +11,8 @@ export const site = {
   showReviewMarkers: env.PUBLIC_SHOW_REVIEW_MARKERS !== 'false',
   /** Request-service form endpoint. When null the form never sends data. */
   formEndpoint: env.PUBLIC_FORM_ENDPOINT?.trim() || null,
+  /** Floating assistant (prototype chat widget). Set PUBLIC_ASSISTANT=false to hide it. */
+  assistantEnabled: env.PUBLIC_ASSISTANT !== 'false',
   /** Default social share image (relative to /public). */
   defaultOgImage: '/og-default.png',
   locale: 'en_US',

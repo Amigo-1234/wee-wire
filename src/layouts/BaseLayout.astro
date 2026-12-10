@@ -11,6 +11,7 @@ import { publicPath, url } from '@/lib/paths';
 import PrototypeBanner from '@/components/PrototypeBanner.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import AssistantWidget from '@/components/AssistantWidget.astro';
 
 interface Props {
   /** Page title, without the brand suffix. Omit for the brand-led home title. */
@@ -20,9 +21,13 @@ interface Props {
   ogImage?: string;
   /** Exclude this page from indexing regardless of site settings (e.g. 404). */
   noindex?: boolean;
+  /** Show the site header and footer. The demo dashboard uses its own chrome. */
+  chrome?: boolean;
+  /** Show the floating assistant (prototype). */
+  assistant?: boolean;
 }
 
-const { title, description, ogImage = site.defaultOgImage, noindex = false } = Astro.props;
+const { title, description, ogImage = site.defaultOgImage, noindex = false, chrome = true, assistant = site.assistantEnabled } = Astro.props;
 
 const brand = business.displayName.value ?? 'Weewire';
 const fullTitle = title ? `${title} | ${brand}` : `${brand} — Network cabling, fiber and data center services`;
@@ -71,11 +76,12 @@ const jsonLd = localBusinessSchema(siteUrl);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <PrototypeBanner />
-    <Header />
+    {chrome && <Header />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {chrome && <Footer />}
+    {assistant && <AssistantWidget />}
 
     <script>
       // Reveal-on-scroll for elements marked [data-reveal]. CSS keeps them

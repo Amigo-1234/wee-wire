@@ -139,6 +139,12 @@ const endpoint = site.formEndpoint;
           </dl>
         </div>
 
+        <div class="aside-block aside-block--chat">
+          <h2 class="label">Prefer to chat?</h2>
+          <p>The website assistant can answer questions and take a quote request step by step.</p>
+          <button type="button" class="chat-open" data-open-assistant>Chat with the assistant</button>
+        </div>
+
         <div class="aside-block">
           <h2 class="label">Helpful to include</h2>
           <ul class="checklist" role="list">
@@ -531,6 +537,29 @@ const endpoint = site.formEndpoint;
     content: '—';
     margin-right: 0.6em;
     color: var(--accent);
+  }
+
+  .aside-block--chat p {
+    margin-block: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .chat-open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background: transparent;
+    font-weight: 600;
+    font-size: var(--step--1);
+  }
+
+  .chat-open:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .aside-block--rates p {
